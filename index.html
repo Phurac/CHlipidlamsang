@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 Câu Hỏi Hóa Sinh - Lâm Sàng & Bệnh Lý</title>
+    <style>
+        /* ----------------------- */
+        /* CSS CHO GIAO DIỆN CHUNG (Soft UI/Modern) */
+        /* ----------------------- */
+        :root {
+            --primary-color: #9b59b6; /* Tím */
+            --success-color: #2ecc71; /* Xanh lá */
+            --danger-color: #e74c3c; /* Đỏ */
+            --warning-color: #f1c40f; /* Vàng */
+            --background-color: #f0f2f5; 
+            --card-background: #ffffff;
+            --text-color: #343a40;
+            --border-radius: 12px;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            padding: 20px 0; 
+            background-color: var(--background-color); 
+            color: var(--text-color);
+        }
+        
+        .quiz-container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: var(--card-background); 
+            padding: 30px; 
+            border-radius: var(--border-radius); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+        }
+        
+        h1 { 
+            text-align: center; 
+            color: var(--primary-color); 
+            border-bottom: 4px solid var(--primary-color); 
+            padding-bottom: 15px; 
+            margin-bottom: 10px;
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        em { 
+            color: #6c757d; 
+            display: block; 
+            text-align: center; 
+            margin-bottom: 30px; 
+            font-style: italic;
+            font-size: 16px;
+        }
+        
+        /* ------------------- */
+        /* CSS CHO CÂU HỎI */
+        /* ------------------- */
+        .question { 
+            margin-bottom: 25px; 
+            padding: 20px; 
+            border-radius: var(--border-radius); 
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
+            transition: transform 0.2s;
+        }
+
+        .question:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .question p { 
+            margin-top: 0; 
+            font-weight: 600; 
+            color: var(--text-color); 
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .options label { 
+            display: flex; 
+            align-items: center;
+            margin-bottom: 10px; 
+            cursor: pointer; 
+            padding: 12px 15px; 
+            border-radius: 8px; 
+            transition: background-color 0.2s, border 0.2s;
+            border: 1px solid #e9ecef;
+            background-color: #f8f9fa;
+        }
+        
+        .options label:hover { 
+            background-color: #e2e6ea; 
+            border-color: var(--primary-color);
+        }
+        
+        .options input[type="radio"] {
+            margin-right: 15px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+        
+        /* Khi người dùng chọn (chưa chấm điểm) */
+        .options input[type="radio"]:checked + span {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Đáp án đúng */
+        .options label.correct { 
+            background-color: #d4edda; 
+            color: #155724; 
+            font-weight: bold; 
+            border-color: #c3e6cb;
+            animation: pulse-correct 0.5s ease-in-out; /* Thêm animation */
+        }
+        
+        /* Đáp án sai do người dùng chọn */
+        .options label.checked-incorrect { 
+            background-color: #f8d7da; 
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+        
+        /* Phần giải thích */
+        .explanation {
+            margin-top: 20px;
+            padding: 18px;
+            border-left: 5px solid var(--success-color);
+            background-color: #e9f5e9;
+            border-radius: 0 8px 8px 0;
+            font-size: 15px;
+            color: #386a3d;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .explanation strong {
+            color: var(--success-color);
+            font-weight: 700;
+        }
+
+        /* ------------------- */
+        /* CSS CHO CÁC NÚT */
+        /* ------------------- */
+        .controls { 
+            text-align: center; 
+            margin-top: 50px; 
+            padding-top: 20px;
+            border-top: 1px dashed #ced4da;
+        }
+        
+        .controls button { 
+            padding: 15px 40px; 
+            font-size: 18px; 
+            font-weight: 700;
+            color: white; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+            margin: 0 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+        }
+
+        .controls button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* Nút Nộp bài */
+        #submit-btn { 
+            background-color: var(--success-color); 
+            box-shadow: 0 8px 15px rgba(46, 204, 113, 0.4);
+        }
+        #submit-btn:hover { 
+            background-color: #27ae60; 
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.5);
+        }
+        
+        /* Nút Làm lại */
+        #retry-btn { 
+            background-color: var(--primary-color); 
+            display: none; 
+            box-shadow: 0 8px 15px rgba(155, 89, 182, 0.4);
+        }
+        #retry-btn:hover { 
+            background-color: #8e44ad; 
+            box-shadow: 0 10px 20px rgba(155, 89, 182, 0.5);
+        }
+        
+        /* ------------------- */
+        /* CSS CHO KẾT QUẢ MỚI (CHỈN CHU) */
+        /* ------------------- */
+
+        #result-card {
+            margin-top: 40px;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff, #f7f9fc);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 0 10px var(--primary-color) inset;
+            border: 1px solid #e0e0e0;
+            display: none;
+            animation: fadeInScale 0.5s ease-out forwards;
+        }
+
+        #result-card h2 {
+            font-size: 30px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .score-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            background-color: #f6e6ff;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 8px solid var(--primary-color);
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--primary-color);
+            position: relative;
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.3);
+            transition: all 0.5s;
+        }
+
+        .score-circle small {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .score-details {
+            margin-left: 30px;
+            text-align: left;
+        }
+
+        .score-details p {
+            font-size: 18px;
+            margin: 8px 0;
+            font-weight: 500;
+        }
+
+        .score-details .stat-correct { color: var(--success-color); font-weight: 700; }
+        .score-details .stat-incorrect { color: var(--danger-color); font-weight: 700; }
+        .score-details .stat-skipped { color: var(--warning-color); font-weight: 700; }
+
+        .level-badge {
+            margin-top: 25px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            display: inline-block;
+        }
+
+        /* Styles cho các cấp độ */
+        .level-xuat-sac { background-color: #007bff; box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4); }
+        .level-gioi { background-color: #28a745; box-shadow: 0 4px 10px rgba(40, 167, 69, 0.4); }
+        .level-kha { background-color: #ffc107; color: #343a40; box-shadow: 0 4px 10px rgba(255, 193, 7, 0.4); }
+        .level-can-co-gang { background-color: #e74c3c; box-shadow: 0 4px 10px rgba(231, 76, 60, 0.4); }
+
+        /* Keyframes */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes pulse-correct {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.01); box-shadow: 0 0 10px var(--success-color); }
+            100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>50 CÂU HỎI VẬN DỤNG - HÓA SINH LÂM SÀNG & BỆNH LÝ 🧬</h1>
+    <p><em>(Tập trung vào cơ chế bệnh sinh và ý nghĩa xét nghiệm)</em></p>
+    
+    <form id="clinical-quiz">
+        
+        <div class="question" data-question="q1">
+            <p>1. Bệnh nhân Đái tháo đường type 1 bị nhiễm toan ceton (Ketoacidosis). Cơ chế sinh hóa chính gây ra tình trạng này là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="A"> A. Tăng thoái hóa protein tạo acid amin sinh ceton</label>
+                <label><input type="radio" name="q1" value="B"> B. Thiếu Insulin gây tăng ly giải mỡ, dẫn đến tăng AcetylCoA dư thừa ở gan</label>
+                <label><input type="radio" name="q1" value="C"> C. Ức chế chu trình Krebs làm AcetylCoA tích tụ</label>
+                <label><input type="radio" name="q1" value="D"> D. Tăng tổng hợp acid béo, sau đó chuyển hóa thành thể cetonic</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q2">
+            <p>2. Triệu chứng hạ đường huyết nặng, gan to, và khó khăn trong việc duy trì glucose máu khi đói ở trẻ sơ sinh là dấu hiệu của bệnh ứ đọng Glycogen (GSD) Type I. Nguyên nhân sinh hóa là thiếu enzyme nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="A"> A. Glycogen Phosphorylase</label>
+                <label><input type="radio" name="q2" value="B"> B. &alpha;-1,6-Glucosidase (men cắt nhánh)</label>
+                <label><input type="radio" name="q2" value="C"> C. Lactate Dehydrogenase</label>
+                <label><input type="radio" name="q2" value="D"> D. Glucose-6-Phosphatase</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q3">
+            <p>3. Trong bệnh Gout cấp, tình trạng viêm khớp xảy ra do lắng đọng tinh thể muối Urat. Acid Uric là sản phẩm thoái hóa của chất nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="A"> A. Pyrimidin</label>
+                <label><input type="radio" name="q3" value="B"> B. Purin (Adenin và Guanin)</label>
+                <label><input type="radio" name="q3" value="C"> C. Porphyrin</label>
+                <label><input type="radio" name="q3" value="D"> D. Creatinin</label>
+            </div>
+        </div>
+        
+        <div class="question" data-question="q4">
+            <p>4. Tại sao việc bổ sung Bicarbonate là cần thiết trong điều trị nhiễm toan ceton Đái tháo đường nặng?</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="A"> A. Bicarbonate là chất đệm giúp trung hòa Acid &beta;-Hydroxybutyric và Acetoacetic</label>
+                <label><input type="radio" name="q4" value="B"> B. Bicarbonate trực tiếp hoạt hóa Insulin</label>
+                <label><input type="radio" name="q4" value="C"> C. Bicarbonate ức chế quá trình tạo thể cetonic</label>
+                <label><input type="radio" name="q4" value="D"> D. Bicarbonate cung cấp năng lượng cho tế bào cơ</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q5">
+            <p>5. Bệnh thiếu enzyme G6PD (Glucose-6-Phosphat Dehydrogenase) thuộc con đường HMP Shunt gây ra tình trạng tan máu khi tiếp xúc với stress oxy hóa (ví dụ: thuốc, đậu Fava). Cơ chế là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="A"> A. Giảm tổng hợp Hemoglobin</label>
+                <label><input type="radio" name="q5" value="B"> B. Tích tụ H<sub>2</sub>O<sub>2</sub> gây phá hủy màng tế bào</label>
+                <label><input type="radio" name="q5" value="C"> C. Thiếu NADPH, làm giảm Glutathion khử, không bảo vệ được hồng cầu khỏi gốc tự do</label>
+                <label><input type="radio" name="q5" value="D"> D. Tăng tổng hợp Bilirubin</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q6">
+            <p>6. Trong bệnh đái tháo đường Type 2 (kháng Insulin), nguyên nhân sinh hóa chính gây ra tình trạng tăng Glucose máu là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="A"> A. Phá hủy tế bào &beta; tuyến tụy</label>
+                <label><input type="radio" name="q6" value="B"> B. Cơ thể không tổng hợp được Glucagon</label>
+                <label><input type="radio" name="q6" value="C"> C. Giảm thụ thể Insulin hoặc rối loạn tín hiệu nội bào (Giảm nhạy cảm với Insulin)</label>
+                <label><input type="radio" name="q6" value="D"> D. Tăng hấp thu Glucose ở ruột</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q7">
+            <p>7. Bệnh nhân nghi ngờ thiếu men Pyruvat Dehydrogenase phức hợp bẩm sinh. Xét nghiệm máu nào sẽ cho thấy sự tăng cao của chất chuyển hóa liên quan?</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="A"> A. Glucose và Alanin</label>
+                <label><input type="radio" name="q7" value="B"> B. Pyruvat và Lactat</label>
+                <label><input type="radio" name="q7" value="C"> C. AcetylCoA và Citrat</label>
+                <label><input type="radio" name="q7" value="D"> D. Glycerol và Acid béo</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q8">
+            <p>8. Trong Hội chứng Lesch-Nyhan (Tăng Acid Uric máu nặng), bệnh nhân thiếu men nào gây ra sự tăng tổng hợp Purin mới (De Novo)?</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="A"> A. Xanthin Oxidase</label>
+                <label><input type="radio" name="q8" value="B"> B. Adenosine Deaminase</label>
+                <label><input type="radio" name="q8" value="C"> C. Phosphoribosyl Pyrophosphate Synthetase (PRPP Synthetase)</label>
+                <label><input type="radio" name="q8" value="D"> D. Hypoxanthine Guanine Phosphoribosyl Transferase (HGPRT)</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q9">
+            <p>9. Bệnh Galactosemia do thiếu Galactose-1-phosphat Uridyl Transferase dẫn đến tích tụ Galactose-1-Phosphat. Tích tụ chất này gây độc cho cơ quan nào nhất?</p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="A"> A. Tim, Phổi, Thận</label>
+                <label><input type="radio" name="q9" value="B"> B. Gan, Mắt (đục thủy tinh thể), Não</label>
+                <label><input type="radio" name="q9" value="C"> C. Tuyến tụy</label>
+                <label><input type="radio" name="q9" value="D"> D. Hồng cầu</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q10">
+            <p>10. Tại sao bệnh nhân bị bệnh Gierke (GSD Type I) thường có xu hướng tăng Lactate máu?</p>
+            <div class="options">
+                <label><input type="radio" name="q10" value="A"> A. Do Lactate Dehydrogenase bị ức chế</label>
+                <label><input type="radio" name="q10" value="B"> B. Do tích tụ Glucose-6-P, làm tăng đường phân và chuyển hóa Pyruvat thành Lactate</label>
+                <label><input type="radio" name="q10" value="C"> C. Do tăng thoái hóa Acid béo</label>
+                <label><input type="radio" name="q10" value="D"> D. Do giảm hấp thu Glucose</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q11">
+            <p>11. Trong đái tháo đường, Glycosylation không enzyme (AGEs) của protein (ví dụ: HbA1c) gây ra hậu quả nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q11" value="A"> A. Tăng tổng hợp Insulin</label>
+                <label><input type="radio" name="q11" value="B"> B. Thay đổi cấu trúc và chức năng protein, gây biến chứng mạch máu, thần kinh</label>
+                <label><input type="radio" name="q11" value="C"> C. Giảm tổng hợp Collagen</label>
+                <label><input type="radio" name="q11" value="D"> D. Hoạt hóa quá trình tân tạo đường</label>
+            </div>
+        </div>
+        
+        <div class="question" data-question="q12">
+            <p>12. Xét nghiệm Hemoglobin A1c (HbA1c) phản ánh điều gì trong chẩn đoán và theo dõi Đái tháo đường?</p>
+            <div class="options">
+                <label><input type="radio" name="q12" value="A"> A. Mức Glucose máu tại thời điểm xét nghiệm</label>
+                <label><input type="radio" name="q12" value="B"> B. Mức Insulin huyết tương</label>
+                <label><input type="radio" name="q12" value="C"> C. Mức Glucose máu trung bình trong 2-3 tháng gần nhất</label>
+                <label><input type="radio" name="q12" value="D"> D. Khả năng vận chuyển Oxy của máu</label>
+            </div>
+        </div>
+        
+        <div class="question" data-question="q13">
+            <p>13. Bệnh nhân có đột biến gen enzyme Phosphofructokinase-1 (PFK-1). Hậu quả trực tiếp trên đường phân là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q13" value="A"> A. Tăng tốc độ đường phân</label>
+                <label><input type="radio" name="q13" value="B"> B. Giảm tốc độ đường phân và tích tụ Fructose-6-P</label>
+                <label><input type="radio" name="q13" value="C"> C. Tăng chuyển hóa Glucose thành Glycogen</label>
+                <label><input type="radio" name="q13" value="D"> D. Ức chế hô hấp tế bào</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q14">
+            <p>14. Nguyên nhân gây hôn mê ở bệnh nhân Đái tháo đường tăng áp lực thẩm thấu (Hyperosmolar Hyperglycemic State - HHS) là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q14" value="A"> A. Nhiễm toan nặng</label>
+                <label><input type="radio" name="q14" value="B"> B. Tăng Glucose máu quá cao gây mất nước và tăng áp lực thẩm thấu</label>
+                <label><input type="radio" name="q14" value="C"> C. Hạ Glucose máu</label>
+                <label><input type="radio" name="q14" value="D"> D. Tăng thể cetonic máu</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q15">
+            <p>15. Trong bệnh Gout, điều trị bằng Allopurinol có cơ chế sinh hóa nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q15" value="A"> A. Tăng thải Acid Uric qua thận</label>
+                <label><input type="radio" name="q15" value="B"> B. Ức chế enzyme PFRPP Amidotransferase (bước khóa tổng hợp Purin)</label>
+                <label><input type="radio" name="q15" value="C"> C. Ức chế enzyme Xanthin Oxidase, giảm tạo Acid Uric từ Hypoxanthin và Xanthin</label>
+                <label><input type="radio" name="q15" value="D"> D. Tăng tổng hợp Purin</label>
+            </div>
+        </div>
+        
+        <div class="question" data-question="q16">
+            <p>16. Vai trò của LDL-cholesterol (Cholesterol "xấu") trong sinh lý bệnh xơ vữa động mạch là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q16" value="A"> A. Vận chuyển cholesterol từ mô ngoại vi về gan</label>
+                <label><input type="radio" name="q16" value="B"> B. LDL bị oxy hóa và được đại thực bào hấp thu tạo thành "tế bào bọt"</label>
+                <label><input type="radio" name="q16" value="C"> C. Hoạt hóa Lipoprotein Lipase (LPL)</label>
+                <label><input type="radio" name="q16" value="D"> D. Ức chế tổng hợp Cholesterol</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q17">
+            <p>17. Bệnh nhân bị thiếu men Carnitin Palmitoyl Transferase I (CPT I). Triệu chứng lâm sàng chính sẽ là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q17" value="A"> A. Tăng thể cetonic máu</label>
+                <label><input type="radio" name="q17" value="B"> B. Giảm khả năng thoái hóa acid béo chuỗi dài, gây hạ đường huyết và gan nhiễm mỡ khi đói</label>
+                <label><input type="radio" name="q17" value="C"> C. Tích tụ acid béo chuỗi ngắn</label>
+                <label><input type="radio" name="q17" value="D"> D. Tăng nồng độ LDL-cholesterol</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q18">
+            <p>18. Thuốc điều trị tăng cholesterol máu nhóm Statin có cơ chế tác dụng nào sau đây?</p>
+            <div class="options">
+                <label><input type="radio" name="q18" value="A"> A. Tăng hấp thu Acid mật ở ruột</label>
+                <label><input type="radio" name="q18" value="B"> B. Ức chế enzyme LCAT</label>
+                <label><input type="radio" name="q18" value="C"> C. Ức chế enzyme HMG-CoA Reductase</label>
+                <label><input type="radio" name="q18" value="D"> D. Kích thích Lipoprotein Lipase</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q19">
+            <p>19. Nguyên nhân sinh hóa của sự hình thành "tế bào bọt" (foam cell) trong xơ vữa động mạch là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q19" value="A"> A. Tế bào cơ trơn hấp thu VLDL</label>
+                <label><input type="radio" name="q19" value="B"> B. Đại thực bào hấp thu quá nhiều LDL đã bị Oxy hóa</label>
+                <label><input type="radio" name="q19" value="C"> C. Tiểu cầu hấp thu HDL</label>
+                <label><input type="radio" name="q19" value="D"> D. Tế bào nội mạc tăng tổng hợp Triglycerid</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q20">
+            <p>20. Bệnh nhân bị tắc mật mãn tính, dẫn đến giảm bài tiết muối mật. Hậu quả trực tiếp trên tiêu hóa và hấp thu là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q20" value="A"> A. Tăng hấp thu Protein</label>
+                <label><input type="radio" name="q20" value="B"> B. Giảm khả năng nhũ tương hóa và hấp thu Lipid, gây tiêu chảy mỡ (steatorrhea)</label>
+                <label><input type="radio" name="q20" value="C"> C. Tăng hoạt tính Lipase tụy</label>
+                <label><input type="radio" name="q20" value="D"> D. Tăng hấp thu Vitamin B12</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q21">
+            <p>21. Rối loạn chuyển hóa nào sau đây có nguy cơ gây Viêm tụy cấp cao nhất khi nồng độ quá cao (>1000 mg/dL)?</p>
+            <div class="options">
+                <label><input type="radio" name="q21" value="A"> A. LDL-cholesterol</label>
+                <label><input type="radio" name="q21" value="B"> B. Triglycerid</label>
+                <label><input type="radio" name="q21" value="C"> C. HDL-cholesterol</label>
+                <label><input type="radio" name="q21" value="D"> D. Cholesterol tự do</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q22">
+            <p>22. Bệnh nhân có đột biến gen LDL Receptor (rối loạn tăng cholesterol máu gia đình). Hậu quả chính là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q22" value="A"> A. Tăng nồng độ Chylomicron</label>
+                <label><input type="radio" name="q22" value="B"> B. Giảm tổng hợp VLDL</label>
+                <label><input type="radio" name="q22" value="C"> C. Tăng nồng độ LDL-cholesterol máu</label>
+                <label><input type="radio" name="q22" value="D"> D. Tăng chuyển hóa acid béo</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q23">
+            <p>23. Bệnh Adrenoleukodystrophy (ALD) là một rối loạn di truyền liên quan đến chuyển hóa Lipid. Cơ chế sinh hóa cơ bản của ALD là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q23" value="A"> A. Tích tụ cholesteroleste ở lysosome</label>
+                <label><input type="radio" name="q23" value="B"> B. Rối loạn thoái hóa acid béo chuỗi rất dài (VLCFA) ở Peroxisome</label>
+                <label><input type="radio" name="q23" value="C"> C. Thiếu Lipoprotein Lipase (LPL)</label>
+                <label><input type="radio" name="q23" value="D"> D. Tăng tổng hợp Ceramid</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q24">
+            <p>24. Vai trò bảo vệ của HDL-cholesterol (Cholesterol "tốt") trong phòng ngừa xơ vữa động mạch là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q24" value="A"> A. Cung cấp Triglycerid cho mô</label>
+                <label><input type="radio" name="q24" value="B"> B. Tham gia vào vận chuyển cholesterol ngược (Reverse Cholesterol Transport) từ mô ngoại vi về gan</label>
+                <label><input type="radio" name="q24" value="C"> C. Tổng hợp VLDL ở gan</label>
+                <label><input type="radio" name="q24" value="D"> D. Hoạt hóa HMG-CoA Reductase</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q25">
+            <p>25. Cơ chế tác dụng của thuốc Fibrat (điều trị tăng Triglycerid) là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q25" value="A"> A. Ức chế HMG-CoA Reductase</label>
+                <label><input type="radio" name="q25" value="B"> B. Hoạt hóa PPAR&alpha;, làm tăng biểu hiện Lipoprotein Lipase (LPL)</label>
+                <label><input type="radio" name="q25" value="C"> C. Ức chế tái hấp thu muối mật</label>
+                <label><input type="radio" name="q25" value="D"> D. Tăng hoạt tính LCAT</label>
+            </div>
+        </div>
+        
+        <div class="question" data-question="q26">
+            <p>26. Thiếu men Lipoprotein Lipase (LPL) bẩm sinh dẫn đến loại rối loạn lipid máu nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q26" value="A"> A. Tăng LDL-cholesterol đơn thuần</label>
+                <label><input type="radio" name="q26" value="B"> B. Tăng Chylomicron và VLDL (Tăng Triglycerid nặng)</label>
+                <label><input type="radio" name="q26" value="C"> C. Giảm HDL-cholesterol đơn thuần</label>
+                <label><input type="radio" name="q26" value="D"> D. Tăng Cholesterol tự do</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q27">
+            <p>27. Bệnh nhân bị thiếu hụt Lysosomal Acid Lipase (Bệnh Wolman). Chất nào sẽ tích lũy bất thường trong lysosome của tế bào?</p>
+            <div class="options">
+                <label><input type="radio" name="q27" value="A"> A. Gangliosid</label>
+                <label><input type="radio" name="q27" value="B"> B. Cholesteroleste và Triglycerid</label>
+                <label><input type="radio" name="q27" value="C"> C. Acid béo chuỗi rất dài (VLCFA)</label>
+                <label><input type="radio" name="q27" value="D"> D. Phosphatidylcholin</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q28">
+            <p>28. Chẩn đoán Heterozygous Familial Hypercholesterolemia (tăng cholesterol máu gia đình dị hợp tử) dựa trên dấu hiệu sinh hóa nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q28" value="A"> A. Tăng HDL-cholesterol và giảm TG</label>
+                <label><input type="radio" name="q28" value="B"> B. Tăng LDL-cholesterol gấp 2-3 lần bình thường</label>
+                <label><input type="radio" name="q28" value="C"> C. Tăng Chylomicron sau ăn</label>
+                <label><input type="radio" name="q28" value="D"> D. Giảm Apo B-100</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q29">
+            <p>29. Bệnh Tangier, một rối loạn hiếm gặp, được đặc trưng bởi việc giảm nồng độ HDL huyết tương rất thấp. Cơ chế liên quan đến rối loạn protein nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q29" value="A"> A. LDL Receptor</label>
+                <label><input type="radio" name="q29" value="B"> B. Apo C-II</label>
+                <label><input type="radio" name="q29" value="C"> C. LCAT</label>
+                <label><input type="radio" name="q29" value="D"> D. ABCA1 Transporter (Adenosine Triphosphate-Binding Cassette Transporter A1)</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q30">
+            <p>30. Cholesteroleste trong lõi lipoprotein được thủy phân thành cholesterol tự do nhờ enzyme nào, trước khi cholesterol được sử dụng hoặc đào thải?</p>
+            <div class="options">
+                <label><input type="radio" name="q30" value="A"> A. LCAT</label>
+                <label><input type="radio" name="q30" value="B"> B. Hormone-sensitive Lipase (HSL)</label>
+                <label><input type="radio" name="q30" value="C"> C. Cholesterolesterase (Acid Lipase)</label>
+                <label><input type="radio" name="q30" value="D"> D. Lipoprotein Lipase (LPL)</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q31">
+            <p>31. Trong suy gan nặng, bệnh nhân có xu hướng tăng Amoniac máu (Hyperammonemia). Amoniac có độc tính cao với cơ quan nào nhất?</p>
+            <div class="options">
+                <label><input type="radio" name="q31" value="A"> A. Thận</label>
+                <label><input type="radio" name="q31" value="B"> B. Tim</label>
+                <label><input type="radio" name="q31" value="C"> C. Não (Gây hôn mê gan)</label>
+                <label><input type="radio" name="q31" value="D"> D. Tụy</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q32">
+            <p>32. Bệnh Phenylketonuria (PKU) là do thiếu enzyme Phenylalanin Hydroxylase. Chất nào tích tụ gây độc thần kinh, và chế độ ăn cần hạn chế chất nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q32" value="A"> A. Tích tụ Tyrosin; Hạn chế Tyrosin</label>
+                <label><input type="radio" name="q32" value="B"> B. Tích tụ Homocystein; Hạn chế Methionin</label>
+                <label><input type="radio" name="q32" value="C"> C. Tích tụ Phenylalanin; Hạn chế Phenylalanin</label>
+                <label><input type="radio" name="q32" value="D"> D. Tích tụ Acid Uric; Hạn chế Purin</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q33">
+            <p>33. Bệnh nhân Vàng da trước gan (Tan máu). Nguyên nhân sinh hóa là gì, và loại Bilirubin nào tăng?</p>
+            <div class="options">
+                <label><input type="radio" name="q33" value="A"> A. Tắc nghẽn đường mật; Tăng Bilirubin trực tiếp</label>
+                <label><input type="radio" name="q33" value="B"> B. Giảm khả năng liên hợp của gan; Tăng Bilirubin trực tiếp</label>
+                <label><input type="radio" name="q33" value="C"> C. Tăng phá hủy hồng cầu quá mức; Tăng Bilirubin gián tiếp</label>
+                <label><input type="radio" name="q33" value="D"> D. Thiếu men LCAT; Tăng Bilirubin gián tiếp</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q34">
+            <p>34. Bệnh nhân Vàng da sau gan (Tắc mật). Loại Bilirubin nào sẽ tăng cao trong máu và xuất hiện trong nước tiểu?</p>
+            <div class="options">
+                <label><input type="radio" name="q34" value="A"> A. Bilirubin gián tiếp (không tan trong nước)</label>
+                <label><input type="radio" name="q34" value="B"> B. Bilirubin trực tiếp (tan trong nước)</label>
+                <label><input type="radio" name="q34" value="C"> C. Urobilinogen</label>
+                <label><input type="radio" name="q34" value="D"> D. Hemoglobin</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q35">
+            <p>35. Bệnh nhân thận hư nhiễm mỡ (Nephrotic Syndrome) bị phù toàn thân. Cơ chế sinh hóa chính gây phù là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q35" value="A"> A. Tăng áp suất thủy tĩnh</label>
+                <label><input type="radio" name="q35" value="B"> B. Mất quá nhiều Albumin qua nước tiểu, dẫn đến giảm áp suất keo huyết tương</label>
+                <label><input type="radio" name="q35" value="C"> C. Tăng tổng hợp Albumin</label>
+                <label><input type="radio" name="q35" value="D"> D. Thiếu Thiamin</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q36">
+            <p>36. Xét nghiệm nồng độ CK-MB (Creatine Kinase-MB) tăng cao trong máu có giá trị đặc hiệu nhất để chẩn đoán bệnh lý nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q36" value="A"> A. Viêm gan cấp</label>
+                <label><input type="radio" name="q36" value="B"> B. Nhồi máu cơ tim cấp</label>
+                <label><input type="radio" name="q36" value="C"> C. Viêm tụy cấp</label>
+                <label><input type="radio" name="q36" value="D"> D. Suy thận</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q37">
+            <p>37. Tăng nồng độ Amylase và Lipase máu (đặc biệt Lipase) gợi ý bệnh lý nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q37" value="A"> A. Suy gan</label>
+                <label><input type="radio" name="q37" value="B"> B. Xơ vữa động mạch</label>
+                <label><input type="radio" name="q37" value="C"> C. Viêm tụy cấp</label>
+                <label><input type="radio" name="q37" value="D"> D. Đái tháo đường</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q38">
+            <p>38. Nguyên nhân sinh hóa của bệnh Alcaptonuria (nước tiểu đen) là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q38" value="A"> A. Thiếu Tyrosinase</label>
+                <label><input type="radio" name="q38" value="B"> B. Thiếu Homogentisate Oxidase</label>
+                <label><input type="radio" name="q38" value="C"> C. Tích tụ Tryptophan</label>
+                <label><input type="radio" name="q38" value="D"> D. Tăng tổng hợp Melanin</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q39">
+            <p>39. Bệnh thiếu Cystathionine &beta;-Synthetase (Homocysteinuria) gây ra sự tích tụ Homocystein trong máu. Chất này có độc tính gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q39" value="A"> A. Gây đái tháo đường</label>
+                <label><input type="radio" name="q39" value="B"> B. Tăng nguy cơ tắc mạch và xơ vữa động mạch</label>
+                <label><input type="radio" name="q39" value="C"> C. Gây rối loạn thị giác</label>
+                <label><input type="radio" name="q39" value="D"> D. Gây suy thận</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q40">
+            <p>40. Tăng nồng độ ALT (Alanine Aminotransferase) và AST (Aspartate Aminotransferase) trong máu thường là chỉ điểm cho tình trạng gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q40" value="A"> A. Suy thận</label>
+                <label><input type="radio" name="q40" value="B"> B. Tổn thương tế bào gan (Viêm gan, Hoại tử)</label>
+                <label><input type="radio" name="q40" value="C"> C. Thiếu máu</label>
+                <label><input type="radio" name="q40" value="D"> D. Tăng đường huyết</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q41">
+            <p>41. Ngộ độc CO (Carbon Monoxide) gây tử vong vì CO ức chế quá trình nào trong cơ thể?</p>
+            <div class="options">
+                <label><input type="radio" name="q41" value="A"> A. Gắn vào Albumin, gây giảm áp suất keo</label>
+                <label><input type="radio" name="q41" value="B"> B. Ức chế enzyme PFK-1 của đường phân</label>
+                <label><input type="radio" name="q41" value="C"> C. Gắn chặt vào Fe<sup>2+</sup> của Hemoglobin và Cytochrom Oxidase</label>
+                <label><input type="radio" name="q41" value="D"> D. Hoạt hóa quá trình ly giải mỡ</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q42">
+            <p>42. Bệnh Beriberi do thiếu Vitamin B<sub>1</sub> (Thiamin) ảnh hưởng đến chức năng của các enzyme nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q42" value="A"> A. PFK-1 và Hexokinase</label>
+                <label><input type="radio" name="q42" value="B"> B. Pyruvat Dehydrogenase và &alpha;-Ketoglutarat Dehydrogenase</label>
+                <label><input type="radio" name="q42" value="C"> C. Glucose-6-Phosphatase</label>
+                <label><input type="radio" name="q42" value="D"> D. Lipoprotein Lipase</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q43">
+            <p>43. Trong bệnh Xơ gan, khả năng giải độc Amoniac của gan giảm sút. Amoniac được gan giải độc chủ yếu thông qua chu trình nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q43" value="A"> A. Chu trình Krebs</label>
+                <label><input type="radio" name="q43" value="B"> B. Chu trình Ure (Ornithine Cycle)</label>
+                <label><input type="radio" name="q43" value="C"> C. Chu trình Pentose Phosphate</label>
+                <label><input type="radio" name="q43" value="D"> D. Tân tạo đường</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q44">
+            <p>44. Tại sao việc uống rượu (Ethanol) có thể gây ra Hạ đường huyết ở người suy dinh dưỡng hoặc đang đói?</p>
+            <div class="options">
+                <label><input type="radio" name="q44" value="A"> A. Ethanol trực tiếp ức chế Insulin</label>
+                <label><input type="radio" name="q44" value="B"> B. Ethanol chuyển hóa tạo NADH, làm tăng tỷ lệ NADH/NAD<sup>+</sup>, chuyển hóa Pyruvat thành Lactat và OAA thành Malat, ức chế tân tạo đường</label>
+                <label><input type="radio" name="q44" value="C"> C. Ethanol hoạt hóa Glycogenolysis</label>
+                <label><input type="radio" name="q44" value="D"> D. Ethanol tăng tổng hợp Acid béo</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q45">
+            <p>45. Vitamin K là coenzyme thiết yếu cho quá trình nào trong cơ chế cầm máu?</p>
+            <div class="options">
+                <label><input type="radio" name="q45" value="A"> A. Thủy phân Fibrin</label>
+                <label><input type="radio" name="q45" value="B"> B. Carboxyl hóa các yếu tố đông máu II, VII, IX, X</label>
+                <label><input type="radio" name="q45" value="C"> C. Hoạt hóa Thrombin</label>
+                <label><input type="radio" name="q45" value="D"> D. Ức chế tiểu cầu</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q46">
+            <p>46. Bệnh Wilson, đặc trưng bởi sự tích tụ Đồng (Cu<sup>2+</sup>) trong gan, não và mắt. Thuốc D-Penicillamine được sử dụng để điều trị dựa trên cơ chế nào?</p>
+            <div class="options">
+                <label><input type="radio" name="q46" value="A"> A. Kích thích tổng hợp Ceruloplasmin</label>
+                <label><input type="radio" name="q46" value="B"> B. Là chất tạo phức (Chelating agent), giúp đào thải Đồng qua nước tiểu</label>
+                <label><input type="radio" name="q46" value="C"> C. Ức chế hấp thu Đồng ở ruột</label>
+                <label><input type="radio" name="q46" value="D"> D. Tăng dự trữ Ferritin</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q47">
+            <p>47. Bệnh Scorbut (Scủrvy) do thiếu Vitamin C (Ascorbate) gây ra các triệu chứng chảy máu và suy yếu mô liên kết. Vai trò sinh hóa của Vitamin C là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q47" value="A"> A. Coenzyme cho Pyruvat Dehydrogenase</label>
+                <label><input type="radio" name="q47" value="B"> B. Cần thiết cho phản ứng Hydroxyl hóa Prolin và Lysin trong tổng hợp Collagen</label>
+                <label><input type="radio" name="q47" value="C"> C. Cần cho tổng hợp Heme</label>
+                <label><input type="radio" name="q47" value="D"> D. Hoạt hóa chu trình Ure</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q48">
+            <p>48. Tình trạng Hyperammonemia (tăng Amoniac máu) do suy gan có thể được điều trị bằng cách cung cấp Acid L-Aspartic hoặc L-Ornithine. Mục đích là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q48" value="A"> A. Cung cấp chất nền để kích thích Chu trình Ure hoạt động</label>
+                <label><input type="radio" name="q48" value="B"> B. Giảm tổng hợp Hemoglobin</label>
+                <label><input type="radio" name="q48" value="C"> C. Tăng hấp thu Glucose</label>
+                <label><input type="radio" name="q48" value="D"> D. Ức chế thoái hóa Purin</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q49">
+            <p>49. Trong nhồi máu cơ tim, Troponin là chỉ số sinh hóa đặc hiệu nhất. Tại sao LDH (Lactate Dehydrogenase) lại tăng muộn hơn nhiều so với Troponin và CK-MB?</p>
+            <div class="options">
+                <label><input type="radio" name="q49" value="A"> A. LDH cần O<sub>2</sub> để hoạt động</label>
+                <label><input type="radio" name="q49" value="B"> B. LDH có thời gian bán hủy dài hơn và chỉ giải phóng sau khi tế bào hoại tử hoàn toàn (vài ngày)</label>
+                <label><input type="radio" name="q49" value="C"> C. LDH chỉ có ở cơ vân</label>
+                <label><input type="radio" name="q49" value="D"> D. LDH bị ức chế bởi Acid Lactic</label>
+            </div>
+        </div>
+
+        <div class="question" data-question="q50">
+            <p>50. Vitamin A (Retinol) có vai trò quan trọng trong thị giác. Cơ chế sinh hóa chính là gì?</p>
+            <div class="options">
+                <label><input type="radio" name="q50" value="A"> A. Retinol giúp tạo Rhodopsin (Sắc tố thị giác) trong tế bào que</label>
+                <label><input type="radio" name="q50" value="B"> B. Retinol là chất chống oxy hóa bảo vệ màng tế bào</label>
+                <label><input type="radio" name="q50" value="C"> C. Retinol hoạt hóa Kinase</label>
+                <label><input type="radio" name="q50" value="D"> D. Retinol tăng tổng hợp Melanin</label>
+            </div>
+        </div>
+
+        <div id="result-card" style="display: none;">
+            </div>
+
+        <div class="controls">
+            <button type="submit" id="submit-btn">NỘP BÀI & CHẤM ĐIỂM</button>
+            <button type="button" id="retry-btn">LÀM LẠI</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // ------------------------------------------------------------------
+    // KHAI BÁO ĐÁP ÁN ĐÚNG VÀ GIẢI THÍCH (50 CÂU LÂM SÀNG & BỆNH LÝ)
+    // ------------------------------------------------------------------
+    const correctAnswers = {
+        q1: "B", q2: "D", q3: "B", q4: "A", q5: "C", 
+        q6: "C", q7: "B", q8: "D", q9: "B", q10: "B", 
+        q11: "B", q12: "C", q13: "B", q14: "B", q15: "C", 
+        q16: "B", q17: "B", q18: "C", q19: "B", q20: "B", 
+        q21: "B", q22: "C", q23: "B", q24: "B", q25: "B", 
+        q26: "B", q27: "B", q28: "B", q29: "D", q30: "C", 
+        q31: "C", q32: "C", q33: "C", q34: "B", q35: "B", 
+        q36: "B", q37: "C", q38: "B", q39: "B", q40: "B", 
+        q41: "C", q42: "B", q43: "B", q44: "B", q45: "B", 
+        q46: "B", q47: "B", q48: "A", q49: "B", q50: "A"
+    };
+
+    const explanations = {
+        q1: "Thiếu Insulin kích thích quá trình ly giải mỡ (Lipolysis), giải phóng Acid béo tự do. Gan chuyển hóa lượng lớn Acid béo này thành AcetylCoA dư thừa, sau đó tạo Thể Ceton (Acetoacetat, &beta;-Hydroxybutyrat).",
+        q2: "Bệnh Gierke (Type I GSD) do thiếu **Glucose-6-Phosphatase**. Enzyme này cần thiết để giải phóng Glucose từ Gan vào máu (từ Glycogenolysis và Gluconeogenesis), thiếu nó gây hạ đường huyết và tích tụ Glycogen/G-6-P.",
+        q3: "Acid Uric là sản phẩm cuối cùng của quá trình thoái hóa các **Purin** (Adenin và Guanin) trong cơ thể. Tăng sản xuất hoặc giảm thải Acid Uric gây Gout.",
+        q4: "Nhiễm toan ceton gây tích tụ các acid mạnh. Bicarbonate (HCO<sub>3</sub><sup>-</sup>) là chất đệm ngoại bào chính, giúp **trung hòa các acid này** (H<sup>+</sup>) và phục hồi thăng bằng pH máu.",
+        q5: "G6PD là enzyme tạo NADPH. NADPH cần thiết để giữ Glutathion ở dạng khử. Khi thiếu NADPH, Glutathion không được khử, không thể loại bỏ các gốc tự do (như H<sub>2</sub>O<sub>2</sub>), gây **tổn thương oxy hóa và tan máu**.",
+        q6: "Đái tháo đường Type 2 được đặc trưng bởi tình trạng **kháng Insulin**, do lỗi ở thụ thể Insulin hoặc các con đường truyền tín hiệu nội bào (giảm nhạy cảm với Insulin).",
+        q7: "Pyruvat Dehydrogenase chuyển Pyruvat thành AcetylCoA. Thiếu men này khiến Pyruvat tích tụ. Pyruvat sau đó chuyển thành Lactat và Alanin, nên **Pyruvat và Lactat sẽ tăng cao**.",
+        q8: "Hội chứng Lesch-Nyhan là do thiếu hụt men **HGPRT** (cần cho con đường cứu vãn Purin). Thiếu men này làm tăng PRPP và giảm ức chế tổng hợp Purin mới (De Novo), dẫn đến tăng Acid Uric quá mức.",
+        q9: "Galactose-1-Phosphat là chất chuyển hóa trung gian độc, tích tụ nó gây tổn thương trực tiếp và làm suy giảm chức năng của **Gan, Mắt (đục thủy tinh thể), và Hệ thần kinh trung ương**.",
+        q10: "Thiếu Glucose-6-Phosphatase dẫn đến tích tụ Glucose-6-P. G-6-P dư thừa sẽ bị chuyển hóa nhanh chóng qua **đường phân** (Glycolysis), tạo ra nhiều Pyruvat và cuối cùng là **Lactate**, gây toan Lactate.",
+        q11: "Glycosylation không enzyme tạo ra **Sản phẩm cuối cùng của Glycosylation nâng cao (AGEs)**. AGEs tương tác với thụ thể và protein ngoại bào, gây ra **tổn thương mạch máu nhỏ và lớn** (biến chứng mạch máu, thần kinh).",
+        q12: "HbA1c là Hemoglobin bị glycosyl hóa. Do hồng cầu có đời sống khoảng 120 ngày, HbA1c phản ánh **mức Glucose máu trung bình trong khoảng 2-3 tháng** gần nhất.",
+        q13: "PFK-1 là enzyme chủ chốt (bước khóa) của đường phân. Đột biến làm giảm hoạt tính của PFK-1 sẽ **làm chậm đường phân** và gây **tích tụ cơ chất Fructose-6-P** (và Glucose-6-P).",
+        q14: "Trong HHS, tình trạng tăng đường huyết cực kỳ cao (>600 mg/dL) kéo Glucose và nước ra khỏi tế bào, gây **mất nước nặng và tăng áp lực thẩm thấu** máu, dẫn đến hôn mê.",
+        q15: "Allopurinol là chất ức chế enzyme **Xanthin Oxidase**, enzyme chịu trách nhiệm chuyển Hypoxanthin và Xanthin thành Acid Uric, từ đó làm giảm nồng độ Acid Uric trong máu.",
+        q16: "LDL-C trở thành nguy hiểm khi bị **Oxy hóa**. LDL-Oxy hóa được các thụ thể Scavenger trên **đại thực bào** hấp thu, biến đại thực bào thành **tế bào bọt** (Foam Cell), khởi đầu cho mảng xơ vữa.",
+        q17: "CPT I chịu trách nhiệm đưa AcylCoA chuỗi dài vào ty thể để &beta;-oxy hóa. Thiếu CPT I làm **giảm thoái hóa lipid** (giảm năng lượng) và quan trọng là **ức chế tân tạo đường** từ AcetylCoA (gián tiếp), gây **hạ đường huyết** khi đói.",
+        q18: "Statin là nhóm thuốc ức chế cạnh tranh enzyme **HMG-CoA Reductase**, enzyme giới hạn tốc độ của quá trình sinh tổng hợp Cholesterol.",
+        q19: "Tế bào bọt là **đại thực bào** đã ăn và chứa đầy **LDL đã bị Oxy hóa**. Đây là thành phần chủ yếu của các vệt mỡ và mảng xơ vữa ban đầu.",
+        q20: "Muối mật cần thiết để **nhũ tương hóa Lipid** và tạo **Micell** giúp Lipase hoạt động và vận chuyển sản phẩm tiêu hóa. Thiếu muối mật làm giảm nghiêm trọng quá trình này, gây **tiêu chảy mỡ**.",
+        q21: "Nồng độ **Triglycerid** trong máu quá cao làm tăng nhanh chóng sự thủy phân TG thành Acid béo tự do ở mao mạch tụy, gây **tổn thương và viêm tụy cấp**.",
+        q22: "Đột biến LDL Receptor khiến tế bào không thể thu nhận LDL từ máu. Kết quả là **LDL-cholesterol bị ứ lại trong máu**, gây Tăng nồng độ LDL-cholesterol.",
+        q23: "ALD là do rối loạn &beta;-oxy hóa ở **Peroxisome**, dẫn đến **tích tụ Acid béo chuỗi rất dài (VLCFA)** trong mô (đặc biệt là não và tuyến thượng thận).",
+        q24: "HDL có khả năng lấy Cholesterol từ tế bào ngoại vi và vận chuyển **ngược** về Gan để đào thải qua Acid mật. Đây là cơ chế **bảo vệ** chống lại sự tích tụ Cholesterol ở thành mạch.",
+        q25: "Fibrat hoạt động bằng cách hoạt hóa thụ thể hạt nhân **PPAR&alpha;**, dẫn đến tăng tổng hợp **Lipoprotein Lipase (LPL)**, từ đó tăng thoái hóa Triglycerid trong VLDL và Chylomicron ở máu.",
+        q26: "LPL chịu trách nhiệm thủy phân Triglycerid của Chylomicron (ngoại sinh) và VLDL (nội sinh). Thiếu LPL gây **tăng Triglycerid nặng** và tích tụ Chylomicron/VLDL trong máu.",
+        q27: "Lysosomal Acid Lipase chịu trách nhiệm thủy phân **Cholesteroleste và Triglycerid** đã được đưa vào Lysosome. Thiếu men này khiến hai chất này **tích lũy** trong Lysosome (gây Bệnh Wolman hoặc CESD).",
+        q28: "Tăng cholesterol máu gia đình là do lỗi LDL Receptor, gây **tăng LDL-cholesterol đơn thuần**, thường gấp **2-3 lần** (dị hợp tử) hoặc **4-6 lần** (đồng hợp tử) so với bình thường.",
+        q29: "Bệnh Tangier là do đột biến protein vận chuyển **ABCA1** (Adenosine Triphosphate-Binding Cassette Transporter A1), khiến Cholesterol không thể đưa ra khỏi tế bào để tạo HDL mới, dẫn đến **HDL rất thấp**.",
+        q30: "Enzyme **Cholesterolesterase** (Acid Lipase trong Lysosome hoặc Lipase tuyến Tụy) có chức năng thủy phân Cholesteroleste thành Cholesterol tự do và Acid béo để tế bào sử dụng.",
+        q31: "Khi chức năng gan suy giảm, Amoniac (độc) không được chuyển hóa thành Ure (không độc) qua Chu trình Ure, dẫn đến tăng Amoniac máu và gây **độc cho Não (Phù Não, Hôn mê Gan)**.",
+        q32: "PKU gây **tích tụ Phenylalanin** do không chuyển hóa thành Tyrosin được. Cần điều trị bằng **hạn chế nghiêm ngặt Phenylalanin** trong chế độ ăn.",
+        q33: "Vàng da trước gan là do **tăng phá hủy Hồng cầu** (tan máu) quá mức, giải phóng lượng lớn Hemoglobin -> **Bilirubin gián tiếp** (chưa liên hợp). Gan không kịp liên hợp hết nên Bilirubin gián tiếp tăng.",
+        q34: "Vàng da sau gan là do **tắc nghẽn đường mật**. Bilirubin đã được Gan liên hợp (**Bilirubin trực tiếp**) không đổ vào Ruột được, trào ngược vào Máu. Bilirubin trực tiếp tan trong nước nên **xuất hiện trong Nước tiểu**.",
+        q35: "Thận hư nhiễm mỡ gây **mất Albumin** (protein huyết tương) qua nước tiểu. Albumin là chất chịu trách nhiệm chính duy trì **áp suất keo**. Giảm áp suất keo làm nước thoát ra khỏi lòng mạch, gây **phù**.",
+        q36: "CK-MB là một Isoenzyme của Creatine Kinase, có nồng độ cao trong Cơ Tim. Tăng CK-MB trong máu (cùng với Troponin) là chỉ số đặc hiệu cho **tổn thương Cơ Tim (Nhồi máu cơ tim cấp)**.",
+        q37: "Amylase và Lipase là Enzyme tiêu hóa được tiết ra chủ yếu từ Tụy. Khi Tụy bị Viêm (**Viêm tụy cấp**), các Enzyme này bị giải phóng vào Máu và tăng cao.",
+        q38: "Alcaptonuria là do thiếu enzyme **Homogentisate Oxidase** (trong thoái hóa Tyrosin), dẫn đến tích tụ Homogentisate. Homogentisate bị Oxy hóa trong không khí tạo ra **màu đen** ở nước tiểu.",
+        q39: "Homocystein là một Acid amin có tính độc với **Nội mạc mạch máu**. Tích tụ Homocystein (Homocysteinuria) làm tăng nguy cơ **tổn thương mạch máu, huyết khối, và xơ vữa động mạch**.",
+        q40: "ALT và AST là các enzyme Transaminase nội bào, có nồng độ cao trong Tế bào Gan và Cơ Tim. Tăng nồng độ trong Máu thường là dấu hiệu của **Tổn thương tế bào Gan** (Viêm Gan, Hoại tử).",
+        q41: "CO gắn vào Hemoglobin (Hb) tạo Carboxyhemoglobin (COHb), ngăn Hb vận chuyển O<sub>2</sub>. Nguy hiểm hơn, CO còn **ức chế Cytochrom Oxidase** (Phức hợp IV của Chuỗi Hô Hấp), làm ngừng Tổng hợp ATP tế bào nghiêm trọng.",
+        q42: "Thiamin Pyrophosphate (TPP) là Coenzyme cần thiết cho các Phức hợp Dehydrogenase. Thiếu B<sub>1</sub> làm giảm hoạt tính của **Pyruvat Dehydrogenase** (chuyển Pyruvat thành AcetylCoA) và **&alpha;-Ketoglutarat Dehydrogenase** (trong Chu trình Krebs), gây rối loạn năng lượng thần kinh và tim.",
+        q43: "Gan giải độc Amoniac chủ yếu qua **Chu trình Ure** (Ornithine Cycle), chuyển Amoniac (NH<sub>3</sub>) thành Ure (không độc) để Thận thải ra ngoài.",
+        q44: "Ethanol chuyển hóa thành Acetaldehyd và Acetate là các phản ứng khử NAD<sup>+</sup> thành NADH. Tăng tỷ lệ **NADH/NAD<sup>+</sup>** làm **chuyển Pyruvat thành Lactat** và **OAA thành Malat**, làm mất các chất nền cho tân tạo đường (Gluconeogenesis), dẫn đến **Hạ đường huyết**.",
+        q45: "Vitamin K là Coenzyme cần cho enzyme Carboxylase, xúc tác phản ứng **Carboxyl hóa các yếu tố đông máu II, VII, IX, X** trước khi chúng hoạt động.",
+        q46: "D-Penicillamine là một **chất tạo phức (Chelating agent)**, nó liên kết với Đồng (Cu<sup>2+</sup>) trong Máu và Mô thành một Phức hợp tan trong nước, giúp **Đồng được đào thải qua Nước tiểu** dễ dàng hơn.",
+        q47: "Vitamin C là Coenzyme cho Prolyl Hydroxylase và Lysyl Hydroxylase. Các Enzyme này xúc tác cho phản ứng **Hydroxyl hóa Prolin và Lysin trong tổng hợp Collagen**, cần thiết cho Sự bền vững của Mô liên kết và Thành mạch máu.",
+        q48: "Trong Hyperammonemia, cung cấp L-Aspartic hoặc L-Ornithine là nhằm mục đích **Cung cấp chất nền để kích thích Chu trình Ure hoạt động trở lại**, thúc đẩy quá trình giải độc Amoniac hiệu quả hơn.",
+        q49: "Troponin và CK-MB là các chỉ số sớm do chúng được giải phóng ngay sau tổn thương. **LDH** có **thời gian bán hủy dài hơn** và **chỉ giải phóng khi tế bào hoại tử hoàn toàn** (vài ngày), nên là chỉ số muộn.",
+        q50: "Vitamin A (dạng Retinal) cần thiết để tổng hợp **Rhodopsin** (sắc tố thị giác) trong tế bào que ở võng mạc, giúp cơ thể thấy được trong điều kiện ánh sáng yếu (Thiếu Vitamin A gây quáng gà).",
+    };
+
+    const quizForm = document.getElementById('clinical-quiz');
+    const resultCard = document.getElementById('result-card');
+    const submitBtn = document.getElementById('submit-btn');
+    const retryBtn = document.getElementById('retry-btn');
+    const questions = document.querySelectorAll('.question');
+    const totalQuestions = questions.length;
+    
+    // Ngăn chặn sự kiện submit mặc định và xử lý chấm điểm
+    quizForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        checkAnswers();
+    });
+
+    // Xử lý sự kiện làm lại
+    retryBtn.addEventListener('click', function() {
+        resetQuiz();
+    });
+
+    /**
+     * Xác định cấp độ đánh giá dựa trên điểm số
+     */
+    function getPerformanceLevel(percentage) {
+        if (percentage >= 90) {
+            return { text: "XUẤT SẮC 🌟", class: "level-xuat-sac" };
+        } else if (percentage >= 70) {
+            return { text: "GIỎI 👍", class: "level-gioi" };
+        } else if (percentage >= 50) {
+            return { text: "KHÁ 🙏", class: "level-kha" };
+        } else {
+            return { text: "CẦN CỐ GẮNG 💡", class: "level-can-co-gang" };
+        }
+    }
+
+    /**
+     * Hàm chấm điểm và hiển thị kết quả
+     */
+    function checkAnswers() {
+        let score = 0;
+        let unansweredCount = 0;
+        let incorrectCount = 0;
+
+        questions.forEach(questionDiv => {
+            const questionName = questionDiv.getAttribute('data-question');
+            const formElements = quizForm.elements[questionName];
+            
+            // Xử lý trường hợp không chọn gì (value sẽ là undefined)
+            let selectedAnswer = '';
+            if (formElements instanceof NodeList) {
+                // Đây là RadioButton group
+                for (const radio of formElements) {
+                    if (radio.checked) {
+                        selectedAnswer = radio.value;
+                        break;
+                    }
+                }
+            } else if (formElements) {
+                // Đây là một input duy nhất (dù là radio hay không)
+                selectedAnswer = formElements.value;
+            }
+            
+            const correctAnswer = correctAnswers[questionName];
+            const explanationText = explanations[questionName];
+            
+            const labels = questionDiv.querySelectorAll('.options label');
+            
+            // Xóa các lớp màu cũ, vô hiệu hóa input
+            labels.forEach(label => {
+                label.classList.remove('correct', 'incorrect', 'checked-incorrect');
+                label.querySelector('input').disabled = true; 
+            });
+
+            // 1. CHẤM ĐIỂM & TÔ MÀU
+            if (selectedAnswer) {
+                if (selectedAnswer === correctAnswer) {
+                    score++;
+                    // Tìm input có value là đáp án đúng và highlight label của nó
+                    questionDiv.querySelector(`input[value="${correctAnswer}"]`).parentElement.classList.add('correct');
+                } else {
+                    incorrectCount++;
+                    // Highlight đáp án người dùng chọn (sai)
+                    questionDiv.querySelector(`input[value="${selectedAnswer}"]`).parentElement.classList.add('checked-incorrect');
+                    // Highlight đáp án đúng
+                    questionDiv.querySelector(`input[value="${correctAnswer}"]`).parentElement.classList.add('correct');
+                }
+            } else {
+                unansweredCount++;
+                // Highlight đáp án đúng nếu câu này chưa được trả lời
+                questionDiv.querySelector(`input[value="${correctAnswer}"]`).parentElement.classList.add('correct');
+            }
+
+            // 2. HIỂN THỊ GIẢI THÍCH
+            let explanationDiv = questionDiv.querySelector('.explanation');
+            if (!explanationDiv) {
+                explanationDiv = document.createElement('div');
+                explanationDiv.className = 'explanation';
+                questionDiv.appendChild(explanationDiv);
+            }
+            explanationDiv.innerHTML = `<strong>Đáp án đúng: ${correctAnswer}.</strong> ${explanationText}`;
+        });
+
+        // 3. TÍNH TOÁN VÀ HIỂN THỊ KẾT QUẢ CUỐI CÙNG (Giao diện mới)
+        const scorePercentage = (score / totalQuestions) * 100;
+        const finalScore = (score / totalQuestions) * 10;
+        const level = getPerformanceLevel(scorePercentage);
+
+        resultCard.innerHTML = `
+            <h2><span style="color: ${level.class.includes('can-co-gang') ? 'var(--danger-color)' : 'var(--primary-color)'};">
+                ${level.text}
+            </span> | Đánh giá Hóa Sinh Lâm Sàng</h2>
+            
+            <div class="score-display">
+                <div class="score-circle" style="border-color: ${level.class.includes('xuat-sac') || level.class.includes('gioi') ? 'var(--success-color)' : level.class.includes('kha') ? 'var(--warning-color)' : 'var(--danger-color)'}; color: ${level.class.includes('xuat-sac') || level.class.includes('gioi') ? 'var(--success-color)' : level.class.includes('kha') ? 'var(--warning-color)' : 'var(--danger-color)'};">
+                    ${finalScore.toFixed(1)}<small> / 10</small>
+                </div>
+                <div class="score-details">
+                    <p>Tổng số câu: <strong>${totalQuestions}</strong></p>
+                    <p class="stat-correct">✅ Trả lời đúng: <strong>${score}</strong></p>
+                    <p class="stat-incorrect">❌ Trả lời sai: <strong>${incorrectCount}</strong></p>
+                    <p class="stat-skipped">➖ Chưa trả lời: <strong>${unansweredCount}</strong></p>
+                    <p style="margin-top: 15px;">Tỷ lệ đúng: **${scorePercentage.toFixed(1)}%**</p>
+                </div>
+            </div>
+            <div class="level-badge ${level.class}">
+                Trình độ: ${level.text}
+            </div>
+        `;
+        resultCard.style.display = 'block';
+
+        // Ẩn nút Nộp bài và hiện nút Làm lại
+        submitBtn.style.display = 'none';
+        retryBtn.style.display = 'inline-block';
+        
+        // Cuộn trình duyệt về vị trí kết quả
+        resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    
+    /**
+     * Hàm đặt lại bài trắc nghiệm
+     */
+    function resetQuiz() {
+        quizForm.reset(); // Xóa các lựa chọn đã chọn
+        resultCard.style.display = 'none'; // Ẩn kết quả
+        submitBtn.style.display = 'inline-block'; // Hiện nút Nộp bài
+        retryBtn.style.display = 'none'; // Ẩn nút Làm lại
+
+        questions.forEach(questionDiv => {
+            // Xóa phần giải thích
+            const explanationDiv = questionDiv.querySelector('.explanation');
+            if (explanationDiv) {
+                explanationDiv.remove();
+            }
+
+            const labels = questionDiv.querySelectorAll('.options label');
+            // Xóa hết các lớp màu và bật lại input
+            labels.forEach(label => {
+                label.classList.remove('correct', 'incorrect', 'checked-incorrect');
+                label.querySelector('input').disabled = false;
+            });
+        });
+
+        // Cuộn trình duyệt về đầu trang
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+</script>
+
+</body>
+</html>
